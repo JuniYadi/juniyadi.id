@@ -12,8 +12,8 @@
     }
   },
   "summary": [
-    "Results-driven Cloud DevOps Engineer with 4+ years of experience specializing in cloud infrastructure automation, Kubernetes orchestration, and CI/CD pipeline development. Expertise in AWS, Kubernetes, Terraform, Ansible, and security best practices to optimize system performance and reliability.",
-    "Proven track record of implementing cost-efficient cloud solutions, reducing infrastructure costs by over 60%, cut deployment times by 40%, and enhancing security through automated compliance checks. Passionate about designing scalable, resilient architectures and streamlining workflows to improve operational efficiency."
+    "Lead DevOps Engineer with 7+ years in cloud and backend engineering, including 5+ years running AWS production platforms. Focused on automation that improves availability: fully automated deployments with Jenkins and ArgoCD, zero-downtime EKS upgrades with Karpenter, and MTTR under 10 minutes for an Amazon EKS platform of 20+ microservices.",
+    "Cut AWS spend by 86% (about USD 360K saved per year). Hands-on with Terraform, Kubernetes, Istio, Lambda, API Gateway, VPC networking, observability and container security, with a software engineering background in Node.js, TypeScript, Next.js and Laravel."
   ],
   "skills": [
     {
@@ -60,11 +60,11 @@
   "certifications": [
     {
       "title": "AWS Certified Cloud Practitioner",
-      "date": "April 2024"
+      "date": "April 2024 (valid to April 2027)"
     },
     {
       "title": "AWS Certified SysOps Administrator – Associate",
-      "date": "November 2022"
+      "date": "November 2022 (expired November 2025)"
     },
     {
       "title": "AWS Academy Graduate - AWS Academy Cloud Operations",
@@ -77,21 +77,13 @@
       "company": "PT. Pintar Pemenang Asia",
       "period": "August 2024 - Present",
       "responsibilities": [
-        "Spearheaded the DevOps team to enhance automation, security, and infrastructure reliability across multiple environments",
-        "Designed and optimized AWS EKS clusters using auto-scaling, Spot Instances, and Terraform, improving cost efficiency and reliability by 30%",
-        "Built and managed GitOps-based CI/CD pipelines using ArgoCD, Jenkins, Terraform, and Ansible, enabling automated zero-downtime deployments",
-        "Optimized build and deployment times for Java & Node.js applications by fine-tuning Jenkins pipelines, caching dependencies, and parallelizing builds, reducing deployment time by 80%",
-        "Integrated SonarQube for automated security scanning & code quality checks, ensuring vulnerabilities are fixed before deployment",
-        "Implemented Istio service mesh with mTLS for secure service-to-service communication, traffic control, and observability in microservices",
-        "Developed real-time monitoring & observability by integrating AWS CloudWatch, Prometheus, and Discord log alerts, reducing incident response time by 50%",
-        "Optimized and scaled Jitsi infrastructure for Prakerja (Government Program), ensuring seamless video conferencing for thousands of users",
-        "Led network observability and traffic control improvements using Istio and Kiali, enhancing performance and debugging capabilities",
-        "Configured AWS ALB Ingress Controller for secure SSL termination & path-based routing to expose microservices efficiently",
-        "Integrated Elastic Cloud for log monitoring and APM for anomaly detection, improving troubleshooting and performance analysis",
-        "Enabled centralized logging with Fluent Bit, ELK Stack (Elasticsearch, Logstash, Kibana), enhancing log insights and system debugging",
-        "Reduced infrastructure costs by migrating Java microservices from x86_64 to ARM architecture using AWS Graviton",
-        "Assisted in integrating AWS infrastructure with client environments on Azure, ensuring seamless interoperability",
-        "Collaborated with Product Teams to develop real-time dashboards in AWS QuickSight, providing critical insights into application performance and user behavior"
+        "Own reliability and operations of 2 Amazon EKS clusters (dev/staging and production): 20+ microservices serving about 100 requests per second, with ingress on AWS Load Balancer Controller and Istio",
+        "Keep MTTR under 10 minutes as incident lead across Kubernetes, network, infrastructure and application layers, including after-hours and weekend on-call",
+        "Cut outbound data transfer by 70% (100 TB to 30 TB per month) by tuning Prometheus scrape intervals and removing cross-AZ traffic",
+        "Reached zero application downtime during EKS control-plane upgrades by redistributing workloads with Karpenter",
+        "Automated deployments to every environment with Jenkins CI and ArgoCD GitOps, cutting deploy time by 75% (20 to 5 minutes)",
+        "Added Trivy image scanning to CI with a policy to patch HIGH and CRITICAL CVEs immediately, and secured secrets with HashiCorp Vault and least-privilege IAM",
+        "Led and mentored a team of 2 DevOps engineers through runbooks, documentation, knowledge sharing and technical interviews"
       ]
     },
     {
@@ -99,20 +91,12 @@
       "company": "PT. Pintar Pemenang Asia",
       "period": "August 2022 - August 2024",
       "responsibilities": [
-        "Reduced AWS costs by 40% within the first three months through resource optimization and instance right-sizing",
-        "Designed and built scalable AWS infrastructure, implementing autoscaling, cost optimization strategies, and microservices architecture",
-        "Lowered bandwidth costs by 90% for internal applications by leveraging AWS VPC Endpoints, optimizing traffic routing, and implementing caching mechanisms",
-        "Reduced storage costs by 60% by implementing the correct S3 storage classes based on usage patterns",
-        "Automated manual infrastructure tasks using Terraform, Ansible, Bash scripts, and Python, improving operational efficiency and reducing manual work",
-        "Developed internal DevOps tools using AWS Lambda, API Gateway, and AWS SNS to monitor AWS SES bounce and complaint rates for proactive email deliverability management",
-        "Integrated microservices with AWS Lambda using Python and TypeScript to build efficient internal automation tools",
-        "Created and managed Java Spring Boot microservices deployments on AWS EKS, ensuring high availability and auto-scaling",
-        "Designed and deployed an uptime monitoring system with real-time alerting, capable of detecting downtime and sending alerts within one second",
-        "Set up and configured Teleport for secure SSH access, internal application authentication, access control, and monitoring, ensuring compliance and security",
-        "Created Ansible scripts to integrate multiple DevOps tools and tested them in a controlled development environment",
-        "Migrated legacy tools (manual deployments) to Helm charts, streamlining updates and maintenance for better Kubernetes (EKS) application management",
-        "Managed and monitored Kubernetes infrastructure using Rancher, ensuring EKS cluster stability, workload performance, and security",
-        "Designed and deployed a scalable Jitsi video conferencing infrastructure for the Prakerja Program, optimizing storage costs for recordings by 50%"
+        "Cut AWS spend by 86% in 6 months, from USD 35K to USD 5K per month, by consolidating 5 on-demand EKS clusters into 2, rightsizing, using Spot and adding cost monitoring",
+        "Halved video recording storage cost by moving recordings to S3 One Zone-IA on a highly available Jitsi platform",
+        "Replaced manual deployments with GitOps pipelines on ArgoCD, Helm, Jenkins and GitHub Actions",
+        "Built observability for 20+ services with Prometheus, Grafana, Elastic APM, EFK, CloudWatch and uptime monitoring",
+        "Designed private VPC networking with NAT Gateways and VPC Endpoints",
+        "Provisioned AWS and on-premises infrastructure with Terraform, CloudFormation and Ansible"
       ]
     },
     {
@@ -120,33 +104,19 @@
       "company": "PT. Aku Cinta Memiles",
       "period": "July 2021 - August 2022",
       "responsibilities": [
-        "Built and managed scalable AWS infrastructure for production environments, improving system reliability",
-        "Migrated a traditional database to AWS, ensuring high availability and scalability to handle thousands of users during promotional events",
-        "Configured and optimized Nginx servers for Laravel and Next.js applications, improving response times and resource efficiency",
-        "Implemented Redis as a caching layer, significantly reducing database load and improving system performance",
-        "Migrated system from a single-instance to a multi-instance architecture, resolving I/O bottlenecks and increasing resilience",
-        "Designed and deployed a CI/CD pipeline using GitHub Actions, automating deployments across all existing repositories",
-        "Automated infrastructure provisioning using Ansible, reducing manual setup time and improving consistency",
-        "Managed RDS databases with automated backups, monitoring, and performance optimization",
-        "Performed safe database migrations, ensuring schema updates were executed securely through version-controlled repositories",
-        "Upgraded system notifications using AWS SES, enhancing email reliability and reducing delivery failures",
-        "Conducted frequent system updates and vulnerability scans, strengthening security and reducing risks"
+        "Resolved a production database running at 99% load by migrating it to Amazon RDS with high availability, automated backups and monitoring",
+        "Removed I/O bottlenecks by moving to a multi-instance architecture, with Redis caching and NGINX tuning",
+        "Automated deployments for 4+ repositories with GitHub Actions and server provisioning with Ansible"
       ]
     },
     {
-      "title": "Backend Development and Cloud/Serverless Architecture",
-      "company": "Pojokan Projects",
+      "title": "Backend & Serverless Engineer",
+      "company": "Pojokan Projects (Remote)",
       "period": "May 2019 - July 2021",
       "responsibilities": [
-        "Developed and maintained serverless backend systems using PHP, Node.js, and TypeScript, leveraging AWS Lambda, API Gateway, and DynamoDB for cost-efficient scalability",
-        "Optimized serverless architectures to reduce costs during idle periods while maintaining high availability for applications in hospital surveys, education platforms, and restaurant management systems",
-        "Designed and implemented CI/CD pipelines using GitHub Actions, automating deployments for seamless application updates",
-        "Built and integrated AWS Chime to enable reliable and scalable online communication features",
-        "Managed and optimized Amazon S3 object storage for faster access and cost reduction",
-        "Utilized Serverless Framework to manage and maintain AWS Lambda functions and associated resources, ensuring efficient IAM policy attachments",
-        "Designed and implemented DNS management solutions using Amazon Route 53 and Cloudflare, ensuring high availability and low latency",
-        "Implemented secure authentication and authorization mechanisms using OAuth2, JWT, and AWS IAM, ensuring robust access control",
-        "Collaborated with cross-functional teams to deliver high-quality software solutions, including front-end engineers, product managers, and designers"
+        "Built backend APIs with Node.js, TypeScript, Express, GraphQL, MongoDB and Laravel",
+        "Ran serverless backends on Lambda, API Gateway and DynamoDB with Serverless Framework",
+        "Integrated Amazon Chime, managed DNS with Route 53 and Cloudflare, and automated deployments with GitHub Actions"
       ]
     }
   ],
@@ -159,16 +129,48 @@
   ],
   "projects": [
     {
+      "title": "BentoBox",
+      "description": "Desktop app that runs coding agents over the Agent Client Protocol, with git worktree sessions, GitHub and Jira integration and MCP server management.",
+      "technologies": [
+        "Tauri",
+        "Rust",
+        "React",
+        "TypeScript"
+      ],
+      "githubLink": "https://github.com/JuniYadi/bentobox",
+      "liveLink": ""
+    },
+    {
+      "title": "TrivyUI",
+      "description": "Dashboard for Trivy scan results from Jenkins builds, with a read-only MCP server.",
+      "technologies": [
+        "TypeScript",
+        "Bun",
+        "Trivy",
+        "MCP"
+      ],
+      "githubLink": "https://github.com/JuniYadi/TrivyUI",
+      "liveLink": ""
+    },
+    {
       "title": "Pulumi Easy",
       "description": "pulumi-easy is a Python package that simplifies AWS infrastructure-as-code using Pulumi. It provides higher-level abstractions that make it easier to create common AWS resources without having to write boilerplate code.",
-      "technologies": ["Python", "Pulumi", "AWS"],
+      "technologies": [
+        "Python",
+        "Pulumi",
+        "AWS"
+      ],
       "githubLink": "https://github.com/JuniYadi/python-pulumi",
       "liveLink": "https://pypi.org/project/pulumi-easy"
     },
     {
       "title": "JuniYadi Portfolio & Blog Website",
       "description": "A personal portfolio and blog website built using Next.js, showcasing my projects, skills, and experiences. The website is hosted on Vercel for optimal performance and scalability.",
-      "technologies": ["Next.js", "Vercel", "Tailwind CSS"],
+      "technologies": [
+        "Next.js",
+        "Vercel",
+        "Tailwind CSS"
+      ],
       "githubLink": "https://github.com/JuniYadi/juniyadi.id",
       "liveLink": "https://juniyadi.id"
     }

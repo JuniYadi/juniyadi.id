@@ -48,7 +48,7 @@ export default function Page() {
             </a>
             <span className="hidden sm:inline print:inline">•</span>
             <a
-              href={`https://linkedin.com/in/${profile.contact.linkedin}`}
+              href={profile.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:underline"
@@ -57,7 +57,7 @@ export default function Page() {
             </a>
             <span className="hidden sm:inline print:inline">•</span>
             <a
-              href={`https://github.com/${profile.contact.github}`}
+              href={profile.contact.github}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:underline"
@@ -66,7 +66,7 @@ export default function Page() {
             </a>
             <span className="hidden sm:inline print:inline">•</span>
             <a
-              href={`https://${profile.contact.website}`}
+              href={profile.contact.website}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:underline"
