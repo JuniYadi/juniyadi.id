@@ -22,7 +22,8 @@ export const caseStudies = [
     title: "Cutting an AWS bill by 86%",
     context: "EdTech platform, 2022 to 2024",
     stack: ["AWS", "EKS", "Terraform", "Spot"],
-    problem: "Five on-demand EKS clusters were running, and AWS cost USD 35K a month.",
+    startLabel: "Problem",
+    start: "Five on-demand EKS clusters were running, and AWS cost USD 35K a month.",
     action:
       "Consolidated them into two (dev/staging and production), rightsized EKS and EC2, moved suitable workloads to Spot and added cost monitoring.",
     result: "USD 5K a month within six months, about USD 360K saved per year.",
@@ -31,7 +32,8 @@ export const caseStudies = [
     title: "TrivyUI: vulnerability results people can act on",
     context: "Own tool",
     stack: ["TypeScript", "Bun", "Trivy", "Jenkins", "MCP"],
-    problem: "Image scan results from CI are hard to follow when they stay inside build logs.",
+    startLabel: "Goal",
+    start: "See the Trivy scan results from every Jenkins build in one place.",
     action:
       "Built a dashboard that collects Trivy JSON from Jenkins builds, with daily trends, per-repository and per-stage tracking, and a read-only MCP server.",
     result:
@@ -42,7 +44,8 @@ export const caseStudies = [
     title: "BentoBox: a desktop app for coding agents",
     context: "Own product",
     stack: ["Tauri", "Rust", "React", "TypeScript"],
-    problem: "Each coding agent has its own window, sessions and setup.",
+    startLabel: "Goal",
+    start: "Run several coding agents from one desktop app.",
     action:
       "Built one app that runs Claude Code, Codex, OpenCode and others over the Agent Client Protocol.",
     result:

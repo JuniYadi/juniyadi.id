@@ -124,7 +124,7 @@ export default function Home() {
               <h3 className="mt-1 text-2xl font-bold tracking-tight">{study.title}</h3>
               <dl className="mt-5 space-y-4">
                 {[
-                  ["Problem", study.problem],
+                  [study.startLabel, study.start],
                   ["What I did", study.action],
                   ["Result", study.result],
                 ].map(([term, text]) => (
