@@ -13,8 +13,17 @@ const font = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "JuniYadi",
-  description: "Personal Website of Juni Yadi",
+  title: "Juni Yadi, Lead DevOps Engineer (AWS, Kubernetes)",
+  description:
+    "Lead DevOps Engineer running AWS and Kubernetes production platforms. Open to remote roles (UTC+7) and relocation to Singapore.",
+  openGraph: {
+    title: "Juni Yadi, Lead DevOps Engineer (AWS, Kubernetes)",
+    description:
+      "I keep production up and the AWS bill down. Open to remote roles (UTC+7).",
+    siteName: "Juni Yadi",
+    type: "website",
+    images: ["/profile-white.jpg"],
+  },
   // Add stylesheet through metadata API instead of using next/head
   metadataBase: new URL("https://juniyadi.id"),
 };

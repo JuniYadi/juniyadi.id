@@ -1,80 +1,244 @@
+import type { Metadata } from "next";
+import localFont from "next/font/local";
 import Image from "next/image";
+import Link from "next/link";
 import Blog from "@/components/Blog";
-import Skills from "@/components/Skills";
-import Certifications from "@/components/Certifications";
+import {
+  availability,
+  caseStudies,
+  certifications,
+  contact,
+  experience,
+  metrics,
+  skills,
+} from "@/lib/profile";
+
+const sans = localFont({ src: "./fonts/GeistVF.woff", weight: "100 900" });
+const mono = localFont({ src: "./fonts/GeistMonoVF.woff", weight: "100 900" });
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const wrap = "max-w-5xl mx-auto px-5 sm:px-8";
+const label = `${mono.className} text-xs uppercase tracking-[0.18em] text-orange-700 dark:text-orange-400`;
+const rule = "border-t border-stone-300 dark:border-stone-800";
+const textLink =
+  "underline decoration-stone-400 underline-offset-4 hover:decoration-orange-600 dark:decoration-stone-600 dark:hover:decoration-orange-400";
+const muted = "text-stone-600 dark:text-stone-400";
+const primaryButton =
+  "inline-flex items-center justify-center rounded-md px-6 py-3 font-semibold bg-stone-900 text-stone-50 hover:bg-orange-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-orange-400 transition-colors";
+const secondaryButton =
+  "inline-flex items-center justify-center rounded-md px-6 py-3 font-semibold border border-stone-400 hover:border-stone-900 dark:border-stone-600 dark:hover:border-stone-100 transition-colors";
+
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className={`${wrap} scroll-mt-20`}>
+      <div className={`${rule} grid gap-6 py-14 md:grid-cols-[11rem_1fr] md:gap-10`}>
+        <h2 className={label}>{title}</h2>
+        <div>{children}</div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <>
-      {/* Hero Section */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center">
-          <div className="md:w-1/2 mb-10 md:mb-0">
-            <div className="relative h-64 w-64 md:h-80 md:w-80 mx-auto">
-              {/* Replace with your actual profile image */}
-              <Image
-                src="/profile-white.jpg"
-                alt="JuniYadi Profile"
-                fill
-                className="rounded-full object-cover shadow-lg"
-                priority
-              />
-            </div>
+    <div
+      className={`${sans.className} bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100`}
+    >
+      {/* Hero */}
+      <header className={`${wrap} pt-14 pb-12 md:pt-24`}>
+        <div className="flex items-center gap-4">
+          <Image
+            src="/profile-white.jpg"
+            alt="Juni Yadi"
+            width={64}
+            height={64}
+            priority
+            className="h-16 w-16 rounded-full object-cover"
+          />
+          <div>
+            <p className="text-lg font-semibold">Juni Yadi</p>
+            <p className={muted}>Lead DevOps Engineer, AWS and Kubernetes</p>
           </div>
-          <div className="md:w-1/2 md:pl-10">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-800 dark:text-gray-100 mb-4">
-              Juni Yadi
-            </h1>
-            <h2 className="text-xl md:text-2xl text-blue-600 dark:text-blue-400 mb-6">
-              Lead DevOps Engineer
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
-              Experienced DevOps Engineer specializing in infrastructure
-              automation, CI/CD pipelines, cloud architecture, and system
-              reliability. I build and maintain scalable, resilient
-              infrastructure that empowers development teams.
-            </p>
-            <div className="flex space-x-4">
-              <a
-                href="https://github.com/juniyadi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 bg-gray-800 text-white rounded-full hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600"
-              >
-                <svg
-                  className="h-5 w-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </a>
-              <a
-                href="https://linkedin.com/in/juniyadi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-800"
-              >
-                <svg
-                  className="h-5 w-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.454C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
-                </svg>
-              </a>
+        </div>
+
+        <h1 className="mt-10 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
+          I keep production up and the AWS bill down.
+        </h1>
+        <p className={`mt-6 max-w-2xl text-lg leading-relaxed ${muted}`}>
+          7+ years in cloud and backend engineering, including 5+ running AWS
+          production platforms with EKS, Terraform and GitOps. I also build my
+          own developer and AI tooling.
+        </p>
+
+        <p className="mt-6 flex items-start gap-3">
+          <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" />
+          <span className="font-medium">{availability}</span>
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={contact.mailto} className={primaryButton}>
+            Email me about a role
+          </a>
+          <a href={contact.resume} className={secondaryButton}>
+            Download resume
+          </a>
+          <a
+            href={contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${textLink} py-2 text-center sm:ml-3`}
+          >
+            LinkedIn
+          </a>
+        </div>
+
+        <dl className={`${rule} mt-14 grid grid-cols-2 gap-x-6 gap-y-8 pt-8 md:grid-cols-4`}>
+          {metrics.map((metric) => (
+            <div key={metric.label} className="flex flex-col">
+              <dt className="order-2 mt-1 font-semibold">{metric.label}</dt>
+              <dd className={`${mono.className} order-1 text-3xl font-semibold sm:text-4xl`}>
+                {metric.value}
+              </dd>
+              <dd className={`order-3 text-sm ${muted}`}>{metric.detail}</dd>
             </div>
+          ))}
+        </dl>
+      </header>
+
+      <Section id="work" title="Selected work">
+        <div className="space-y-14">
+          {caseStudies.map((study) => (
+            <article key={study.title}>
+              <p className={`text-sm ${muted}`}>{study.context}</p>
+              <h3 className="mt-1 text-2xl font-bold tracking-tight">{study.title}</h3>
+              <dl className="mt-5 space-y-4">
+                {[
+                  ["Problem", study.problem],
+                  ["What I did", study.action],
+                  ["Result", study.result],
+                ].map(([term, text]) => (
+                  <div key={term} className="grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4">
+                    <dt className={`${mono.className} text-sm ${muted} sm:pt-0.5`}>{term}</dt>
+                    <dd className={`leading-relaxed ${term === "Result" ? "font-semibold" : ""}`}>
+                      {text}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <div className={`${mono.className} mt-4 flex flex-wrap items-center gap-2 text-xs`}>
+                {study.stack.map((item) => (
+                  <span key={item} className="rounded border border-stone-300 px-2 py-1 dark:border-stone-700">
+                    {item}
+                  </span>
+                ))}
+                {study.link && (
+                  <a
+                    href={study.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${textLink} ml-2 py-1`}
+                  >
+                    {study.link.label}
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="experience" title="Experience">
+        <ol className="space-y-8">
+          {experience.map((job) => (
+            <li key={`${job.company}-${job.period}`}>
+              <p className={`${mono.className} text-sm ${muted}`}>{job.period}</p>
+              <h3 className="mt-1 text-lg font-bold">{job.role}</h3>
+              <p className={muted}>{job.company}</p>
+              <p className="mt-2 leading-relaxed">{job.summary}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8">
+          <Link href="/about" className={textLink}>
+            Full work history
+          </Link>
+        </p>
+      </Section>
+
+      <Section id="certifications" title="Certifications">
+        <ul className="space-y-5">
+          {certifications.map((cert) => (
+            <li key={cert.name}>
+              <p className="font-semibold">{cert.name}</p>
+              <p className={`text-sm ${muted}`}>
+                {cert.status}
+                {cert.links.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${textLink} ml-4`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="skills" title="Skills">
+        <dl className="space-y-4">
+          {skills.map((skill) => (
+            <div key={skill.group} className="grid gap-1 sm:grid-cols-[12rem_1fr] sm:gap-4">
+              <dt className="font-semibold">{skill.group}</dt>
+              <dd className={muted}>{skill.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="writing" title="Writing">
+        <Blog />
+      </Section>
+
+      <section id="contact" className="bg-stone-900 text-stone-50 dark:bg-stone-900">
+        <div className={`${wrap} py-16`}>
+          <h2 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
+            Hiring for a DevOps, SRE or platform role?
+          </h2>
+          <p className="mt-4 max-w-xl text-stone-300">
+            Send me the role and the team. {availability}.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={contact.mailto}
+              className="inline-flex items-center justify-center rounded-md bg-stone-50 px-6 py-3 font-semibold text-stone-900 transition-colors hover:bg-orange-400"
+            >
+              {contact.email}
+            </a>
+            <a
+              href={contact.resume}
+              className="inline-flex items-center justify-center rounded-md border border-stone-600 px-6 py-3 font-semibold transition-colors hover:border-stone-50"
+            >
+              Download resume
+            </a>
           </div>
         </div>
       </section>
-
-      <Certifications />
-      <Skills />
-      <Blog />
-    </>
+    </div>
   );
 }
