@@ -12,8 +12,8 @@ interface IDynamic {
 }
 
 export default async function sitemap() {
-  const domain = "https://juniyadi.id";
-  const staticDate = "2025-03-01T00:00:00.000Z";
+  const domain = "https://www.juniyadi.id";
+  const staticDate = "2026-12-28T00:00:00.000Z";
   const posts = getAllPosts(0, {
     key: "draft",
     operator: OperatorEnum.EQUALS,

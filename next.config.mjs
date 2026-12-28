@@ -19,6 +19,11 @@ const nextConfig = {
   async redirects() {
     const staticRoute = [
       {
+        source: "/resume",
+        destination: "/about",
+        permanent: true,
+      },
+      {
         source: "/categories",
         destination: "/blog/categories",
         permanent: true,

@@ -2,59 +2,154 @@
   "profile": {
     "name": "Juni Yadi",
     "title": "Lead DevOps Engineer",
+    "focus": "AWS, Kubernetes, Terraform",
     "image": "/profile-white.jpg",
-    "location": "Surabaya, Indonesia",
+    "location": "Surabaya, Indonesia (UTC+7, overlaps APAC and EU mornings)",
+    "availability": [
+      "Indonesian citizen",
+      "Open to relocation to Singapore and to remote work",
+      "Notice period: 1 month"
+    ],
     "contact": {
-      "email": "juniyadi94@gmail.com",
+      "email": "me@juniyadi.id",
+      "linkedin": "https://www.linkedin.com/in/juniyadi",
       "github": "https://github.com/JuniYadi",
-      "linkedin": "https://linkedin.com/in/juniyadi",
-      "website": "https://juniyadi.id/"
+      "website": "https://juniyadi.id"
     }
   },
   "summary": [
-    "Lead DevOps Engineer with 7+ years in cloud and backend engineering, including 5+ years running AWS production platforms. Focused on automation that improves availability: fully automated deployments with Jenkins and ArgoCD, zero-downtime EKS upgrades with Karpenter, and MTTR under 10 minutes for an Amazon EKS platform of 20+ microservices.",
-    "Cut AWS spend by more than half. Hands-on with Terraform, Kubernetes, Istio, Lambda, API Gateway, VPC networking, observability and container security, with a software engineering background in Node.js, TypeScript, Next.js and Laravel."
+    "Lead DevOps Engineer with 7+ years in cloud and backend engineering, including 5+ years running AWS production platforms. Focused on automation that improves availability: fully automated deployments with Jenkins and ArgoCD, zero-downtime EKS upgrades with Karpenter, and MTTR under 10 minutes for an Amazon EKS platform of 20+ microservices, while cutting AWS spend by more than half. Reports directly to the CTO and CEO and has mentored 2 engineers. Hands-on with Terraform, Kubernetes, Istio, Karpenter, Lambda, API Gateway, VPC networking, observability and container security, with a software engineering background in Node.js, TypeScript, Next.js and Laravel."
+  ],
+  "experience": [
+    {
+      "title": "Lead DevOps Engineer",
+      "company": "PT Pintar Pemenang Asia (EdTech), Jakarta, Indonesia",
+      "period": "Aug 2024 – Present",
+      "responsibilities": [
+        "Own reliability and operations of 2 Amazon EKS clusters (dev/staging and production): 20+ microservices serving about 100 requests per second, with ingress on AWS Load Balancer Controller and Istio.",
+        "Keep MTTR under 10 minutes as incident lead across Kubernetes, network, infrastructure and application layers, including after-hours and weekend on-call.",
+        "Cut outbound data transfer by 70% (100 TB to 30 TB per month) by tuning Prometheus scrape intervals and moving high-traffic workloads into one Availability Zone to remove cross-AZ traffic.",
+        "Reached zero application downtime during EKS control-plane upgrades by redistributing workloads with Karpenter.",
+        "Replaced manual releases with fully automated deployments to every environment by integrating Jenkins CI with ArgoCD GitOps and standardizing Terraform and CloudFormation, cutting deploy time by 75% (20 to 5 minutes) and release risk.",
+        "Added Trivy image scanning to CI pipelines with a policy to patch HIGH and CRITICAL CVEs immediately, and secured secrets with HashiCorp Vault and least-privilege IAM.",
+        "Building an internal AI assistant that answers engineering questions from code and documentation.",
+        "Mentored 2 DevOps engineers through runbooks, documentation, knowledge-sharing sessions and technical interviews."
+      ]
+    },
+    {
+      "title": "DevOps Engineer",
+      "company": "PT Pintar Pemenang Asia (EdTech), Jakarta, Indonesia",
+      "period": "Aug 2022 – Aug 2024",
+      "responsibilities": [
+        "Cut AWS spend by more than half in 6 months by consolidating 5 on-demand EKS clusters into 2 (dev/staging and production), rightsizing EKS and EC2, moving suitable workloads to Spot and adding cost monitoring.",
+        "Halved video recording storage cost by moving recordings to S3 One Zone-IA, on a highly available Jitsi platform for Prakerja, a government upskilling program, hosting dozens of sessions a day with 100–150 participants each.",
+        "Replaced manual deployments with GitOps pipelines on ArgoCD, Helm, Jenkins and GitHub Actions, with Git-based rollback for faster recovery.",
+        "Built observability for 20+ services from a limited baseline with Prometheus, Grafana, Elastic APM, EFK, CloudWatch and uptime monitoring.",
+        "Designed private VPC networking with NAT Gateways and VPC Endpoints for ECR, SSM, Secrets Manager and DynamoDB.",
+        "Provisioned AWS and on-premises infrastructure, including Elasticsearch clusters, with Terraform, CloudFormation and Ansible.",
+        "Built internal tools with Python, TypeScript, Lambda, API Gateway and SNS, including real-time monitoring of SES bounces and complaints."
+      ]
+    },
+    {
+      "title": "DevOps Engineer",
+      "company": "PT Aku Cinta Memiles, Jakarta, Indonesia",
+      "period": "Jul 2021 – Aug 2022",
+      "responsibilities": [
+        "Resolved a production database running at 99% load by migrating it to Amazon RDS with high availability, automated backups and monitoring, keeping the service stable through promotional traffic spikes.",
+        "Removed I/O bottlenecks by moving the application from a single instance to a multi-instance architecture, and cut database load with Redis caching and NGINX tuning for Laravel and Next.js.",
+        "Automated deployments for 4+ application repositories with GitHub Actions and server provisioning with Ansible.",
+        "Ran version-controlled database migrations, regular patching and vulnerability scans, and moved notifications to AWS SES."
+      ]
+    },
+    {
+      "title": "Backend & Serverless Engineer",
+      "company": "Pojokan Projects, Indonesia (Remote)",
+      "period": "May 2019 – Jul 2021",
+      "responsibilities": [
+        "Built backend APIs with Node.js, TypeScript, Express, GraphQL, MongoDB and Laravel for hospital survey, education and restaurant management applications.",
+        "Ran serverless backends on Lambda, API Gateway and DynamoDB with Serverless Framework to keep idle cost low, with OAuth2, JWT and IAM authentication.",
+        "Integrated Amazon Chime for real-time communication, managed DNS with Route 53 and Cloudflare, and automated deployments with GitHub Actions."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "BentoBox",
+      "technologies": "Tauri, Rust, React, TypeScript",
+      "description": "Desktop app that runs coding agents (Claude Code, Codex, OpenCode and others) over the Agent Client Protocol (ACP), with git worktree sessions, GitHub and Jira integration and MCP server management.",
+      "link": "https://github.com/JuniYadi/bentobox"
+    },
+    {
+      "title": "TrivyUI",
+      "technologies": "TypeScript, Bun, MCP",
+      "description": "Dashboard for Trivy scan results from Jenkins builds, with a read-only MCP server so Claude Code can query vulnerabilities per image tag and raise Dockerfile fix PRs or Jira tickets.",
+      "link": "https://github.com/JuniYadi/TrivyUI"
+    },
+    {
+      "title": "Claude Code plugins",
+      "technologies": "Node.js",
+      "description": "Marketplace with decision-protocol, which gates code edits on written architecture decisions, and design-studio, a local HTML design canvas.",
+      "link": "https://github.com/JuniYadi/claude-code"
+    },
+    {
+      "title": "Internal CRM platform",
+      "technologies": "Next.js, TypeScript",
+      "description": "Built the CRM module that brings WhatsApp, Facebook and Instagram messaging into one web app.",
+      "link": ""
+    },
+    {
+      "title": "pulumi-easy",
+      "technologies": "Python, Pulumi, AWS",
+      "description": "Prototype library published on PyPI that simplifies Pulumi definitions for AWS.",
+      "link": "https://pypi.org/project/pulumi-easy"
+    },
+    {
+      "title": "SES bounce and complaint monitor",
+      "technologies": "Node.js, Lambda, SNS, DynamoDB",
+      "description": "Serverless pipeline that tracks SES bounces and complaints in real time.",
+      "link": ""
+    }
   ],
   "skills": [
     {
-      "category": "Cloud & Infrastructure",
-      "items": [
-        "AWS (EC2, EKS, Lambda, S3, RDS, VPC)",
-        "Terraform, CloudFormation, Pulumi",
-        "Docker, Kubernetes, Helm",
-        "CI/CD (Jenkins, GitHub Actions)",
-        "GitOps, ArgoCD"
-      ]
+      "category": "Cloud",
+      "items": "AWS, Amazon EKS, Amazon ECS, EC2, Lambda, API Gateway, VPC, VPC Endpoints, NAT Gateway, Route 53, ALB, NLB, CloudFront, IAM, ECR, RDS, DynamoDB, S3, SNS, SQS, EventBridge, SES, CloudWatch, Systems Manager, Secrets Manager"
     },
     {
-      "category": "Security & Monitoring",
-      "items": [
-        "AWS IAM, Secrets Manager",
-        "Vault, Teleport, Pritunl",
-        "ELK Stack, Fluentbit",
-        "Prometheus, Grafana, CloudWatch",
-        "SonarQube, Trivy"
-      ]
+      "category": "Containers",
+      "items": "Kubernetes, Docker, Helm, Istio, Karpenter, AWS Load Balancer Controller"
     },
     {
-      "category": "Networking & Services",
-      "items": [
-        "Istio, AWS ALB/NLB",
-        "Nginx, HAProxy",
-        "VPN, AWS Route 53",
-        "AWS API Gateway, CloudFront",
-        "Redis, RabbitMQ"
-      ]
+      "category": "Infrastructure as Code",
+      "items": "Terraform, CloudFormation, Ansible, Pulumi, Serverless Framework"
     },
     {
-      "category": "Programming & Automation",
-      "items": [
-        "Python, Bash Script",
-        "TypeScript, JavaScript",
-        "Ansible",
-        "Serverless Framework, SST Framework",
-        "AWS EventBridge, SNS, SQS"
-      ]
+      "category": "CI/CD",
+      "items": "GitHub Actions, ArgoCD, GitOps, Jenkins"
+    },
+    {
+      "category": "Observability",
+      "items": "Prometheus, Grafana, Elastic APM, Elasticsearch, Fluent Bit, Kibana, CloudWatch, Datadog"
+    },
+    {
+      "category": "Security",
+      "items": "IAM, HashiCorp Vault, Trivy, Teleport, security groups, container image scanning"
+    },
+    {
+      "category": "Networking",
+      "items": "DNS, HTTP, HTTPS, TLS, NGINX, HAProxy, reverse proxy, load balancing, Cloudflare"
+    },
+    {
+      "category": "Programming",
+      "items": "Python, Bash, TypeScript, JavaScript, Node.js, Express, Next.js, PHP, Laravel, GraphQL, REST API"
+    },
+    {
+      "category": "Databases",
+      "items": "PostgreSQL, MySQL, MongoDB, Redis, DynamoDB, RabbitMQ, OpenSearch"
+    },
+    {
+      "category": "Practices",
+      "items": "Incident response, on-call, cost optimization, autoscaling, high availability, microservices, Linux"
     }
   ],
   "certifications": [
@@ -67,112 +162,19 @@
       "date": "November 2022 (expired November 2025)"
     },
     {
-      "title": "AWS Academy Graduate - AWS Academy Cloud Operations",
+      "title": "AWS Academy Graduate, AWS Academy Cloud Operations",
       "date": "October 2022"
-    }
-  ],
-  "experience": [
-    {
-      "title": "Lead DevOps Engineer",
-      "company": "PT. Pintar Pemenang Asia",
-      "period": "August 2024 - Present",
-      "responsibilities": [
-        "Own reliability and operations of 2 Amazon EKS clusters (dev/staging and production): 20+ microservices serving about 100 requests per second, with ingress on AWS Load Balancer Controller and Istio",
-        "Keep MTTR under 10 minutes as incident lead across Kubernetes, network, infrastructure and application layers, including after-hours and weekend on-call",
-        "Cut outbound data transfer by 70% (100 TB to 30 TB per month) by tuning Prometheus scrape intervals and removing cross-AZ traffic",
-        "Reached zero application downtime during EKS control-plane upgrades by redistributing workloads with Karpenter",
-        "Automated deployments to every environment with Jenkins CI and ArgoCD GitOps, cutting deploy time by 75% (20 to 5 minutes)",
-        "Added Trivy image scanning to CI with a policy to patch HIGH and CRITICAL CVEs immediately, and secured secrets with HashiCorp Vault and least-privilege IAM",
-        "Led and mentored a team of 2 DevOps engineers through runbooks, documentation, knowledge sharing and technical interviews"
-      ]
-    },
-    {
-      "title": "DevOps Engineer",
-      "company": "PT. Pintar Pemenang Asia",
-      "period": "August 2022 - August 2024",
-      "responsibilities": [
-        "Cut AWS spend by more than half in 6 months by consolidating 5 on-demand EKS clusters into 2, rightsizing, using Spot and adding cost monitoring",
-        "Halved video recording storage cost by moving recordings to S3 One Zone-IA on a highly available Jitsi platform",
-        "Replaced manual deployments with GitOps pipelines on ArgoCD, Helm, Jenkins and GitHub Actions",
-        "Built observability for 20+ services with Prometheus, Grafana, Elastic APM, EFK, CloudWatch and uptime monitoring",
-        "Designed private VPC networking with NAT Gateways and VPC Endpoints",
-        "Provisioned AWS and on-premises infrastructure with Terraform, CloudFormation and Ansible"
-      ]
-    },
-    {
-      "title": "DevOps Engineer",
-      "company": "PT. Aku Cinta Memiles",
-      "period": "July 2021 - August 2022",
-      "responsibilities": [
-        "Resolved a production database running at 99% load by migrating it to Amazon RDS with high availability, automated backups and monitoring",
-        "Removed I/O bottlenecks by moving to a multi-instance architecture, with Redis caching and NGINX tuning",
-        "Automated deployments for 4+ repositories with GitHub Actions and server provisioning with Ansible"
-      ]
-    },
-    {
-      "title": "Backend & Serverless Engineer",
-      "company": "Pojokan Projects (Remote)",
-      "period": "May 2019 - July 2021",
-      "responsibilities": [
-        "Built backend APIs with Node.js, TypeScript, Express, GraphQL, MongoDB and Laravel",
-        "Ran serverless backends on Lambda, API Gateway and DynamoDB with Serverless Framework",
-        "Integrated Amazon Chime, managed DNS with Route 53 and Cloudflare, and automated deployments with GitHub Actions"
-      ]
     }
   ],
   "education": [
     {
-      "degree": "Bachelor's in Informatics Engineering",
-      "university": "University Widya Kartika, Surabaya, Indonesia",
-      "period": "2022 - Present"
+      "degree": "Bachelor of Informatics Engineering",
+      "university": "Universitas Widya Kartika, Surabaya",
+      "period": "Expected 2027"
     }
   ],
-  "projects": [
-    {
-      "title": "BentoBox",
-      "description": "Desktop app that runs coding agents over the Agent Client Protocol, with git worktree sessions, GitHub and Jira integration and MCP server management.",
-      "technologies": [
-        "Tauri",
-        "Rust",
-        "React",
-        "TypeScript"
-      ],
-      "githubLink": "https://github.com/JuniYadi/bentobox",
-      "liveLink": ""
-    },
-    {
-      "title": "TrivyUI",
-      "description": "Dashboard for Trivy scan results from Jenkins builds, with a read-only MCP server.",
-      "technologies": [
-        "TypeScript",
-        "Bun",
-        "Trivy",
-        "MCP"
-      ],
-      "githubLink": "https://github.com/JuniYadi/TrivyUI",
-      "liveLink": ""
-    },
-    {
-      "title": "Pulumi Easy",
-      "description": "pulumi-easy is a Python package that simplifies AWS infrastructure-as-code using Pulumi. It provides higher-level abstractions that make it easier to create common AWS resources without having to write boilerplate code.",
-      "technologies": [
-        "Python",
-        "Pulumi",
-        "AWS"
-      ],
-      "githubLink": "https://github.com/JuniYadi/python-pulumi",
-      "liveLink": "https://pypi.org/project/pulumi-easy"
-    },
-    {
-      "title": "JuniYadi Portfolio & Blog Website",
-      "description": "A personal portfolio and blog website built using Next.js, showcasing my projects, skills, and experiences. The website is hosted on Vercel for optimal performance and scalability.",
-      "technologies": [
-        "Next.js",
-        "Vercel",
-        "Tailwind CSS"
-      ],
-      "githubLink": "https://github.com/JuniYadi/juniyadi.id",
-      "liveLink": "https://juniyadi.id"
-    }
+  "languages": [
+    "Indonesian (native)",
+    "English (professional working proficiency, used daily at work)"
   ]
 }
