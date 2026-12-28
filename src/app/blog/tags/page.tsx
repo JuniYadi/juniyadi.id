@@ -9,12 +9,12 @@ export default async function Page() {
 
   return (
     <div className="container mx-auto py-10 px-4">
-      <h1 className="text-4xl font-bold mb-8 text-gray-900 dark:text-gray-100">
+      <h1 className="text-3xl sm:text-4xl font-extrabold mb-8 text-[#f5f7ff]">
         Page Tags
       </h1>
       {Object.keys(contents).map((tag) => (
         <div key={tag} className="mb-8">
-          <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">
+          <h2 className="text-2xl font-bold mb-4 text-[#f5f7ff]">
             {tag}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -22,7 +22,7 @@ export default async function Page() {
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="block border border-gray-200 dark:border-gray-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-colors overflow-hidden flex flex-col h-full bg-white dark:bg-gray-800"
+                className="border border-[#2a3470] rounded-xl hover:border-[#7fd6ff] transition-colors overflow-hidden flex flex-col h-full bg-[#0b1030]"
               >
                 {post.cover && (
                   <div className="relative h-40 w-full">
@@ -41,14 +41,14 @@ export default async function Page() {
                 )}
                 <div className="p-4 flex flex-col flex-grow">
                   <div className="min-h-[4.5rem] mb-2">
-                    <h3 className="text-lg font-semibold line-clamp-3 overflow-ellipsis text-gray-900 dark:text-gray-100">
+                    <h3 className="text-lg font-bold line-clamp-3 overflow-ellipsis text-[#f5f7ff]">
                       {post.title}
                     </h3>
                   </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                  <p className="text-xs text-[#aab4e6] mb-2">
                     {post.date && formatDateTime(post.date)}
                   </p>
-                  <p className="text-sm line-clamp-2 mb-3 flex-grow text-gray-700 dark:text-gray-300">
+                  <p className="text-sm line-clamp-2 mb-3 flex-grow text-[#d3d9f5]">
                     {post.description}
                   </p>
                   {post.tags && post.tags.length > 0 && (
@@ -56,7 +56,7 @@ export default async function Page() {
                       {post.tags.slice(0, 3).map((tag, index) => (
                         <span
                           key={`${post.slug}-tag-${index}-${s(tag)}`}
-                          className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100 text-xs rounded-full"
+                          className="px-2 py-0.5 border border-[#2a3470] text-[#7fd6ff] text-xs rounded-full"
                         >
                           #{s(tag)}
                         </span>
@@ -64,7 +64,7 @@ export default async function Page() {
                       {post.tags.length > 3 && (
                         <span
                           key={`${post.slug}-tag-more`}
-                          className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100 text-xs rounded-full"
+                          className="px-2 py-0.5 border border-[#2a3470] text-[#7fd6ff] text-xs rounded-full"
                         >
                           +{post.tags.length - 3}
                         </span>

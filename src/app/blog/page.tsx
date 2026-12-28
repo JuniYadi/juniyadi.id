@@ -25,7 +25,7 @@ export default async function BlogPage() {
 
   return (
     <div className="container mx-auto py-10 px-4">
-      <h1 className="text-4xl font-bold mb-8 text-gray-900 dark:text-gray-100">
+      <h1 className="text-3xl sm:text-4xl font-extrabold mb-8 text-[#f5f7ff]">
         Blog Posts
       </h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -33,7 +33,7 @@ export default async function BlogPage() {
           <Link
             key={post.fields.slug}
             href={`/blog/${post.fields.slug}`}
-            className="block border border-gray-200 dark:border-gray-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-colors overflow-hidden flex flex-col h-full bg-white dark:bg-gray-800"
+            className="border border-[#2a3470] rounded-xl hover:border-[#7fd6ff] transition-colors overflow-hidden flex flex-col h-full bg-[#0b1030]"
           >
             {post.fields.cover && (
               <div className="relative h-40 w-full">
@@ -52,14 +52,14 @@ export default async function BlogPage() {
             )}
             <div className="p-4 flex flex-col flex-grow" key={post.fields.slug}>
               <div className="min-h-[4.5rem] mb-2">
-                <h2 className="text-lg font-semibold line-clamp-3 overflow-ellipsis text-gray-900 dark:text-gray-100">
+                <h2 className="text-lg font-bold line-clamp-3 overflow-ellipsis text-[#f5f7ff]">
                   {post.fields.title}
                 </h2>
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+              <p className="text-xs text-[#aab4e6] mb-2">
                 {post.fields.date && formatDateTime(post.fields.date)}
               </p>
-              <p className="text-sm line-clamp-2 mb-3 flex-grow text-gray-700 dark:text-gray-300">
+              <p className="text-sm line-clamp-2 mb-3 flex-grow text-[#d3d9f5]">
                 {post.fields.description}
               </p>
               {post.fields.tags && post.fields.tags.length > 0 && (
@@ -69,7 +69,7 @@ export default async function BlogPage() {
                     .map((tag: string, index: number) => (
                       <span
                         key={`${post.fields.slug}-tag-${index}-${s(tag)}`}
-                        className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100 text-xs rounded-full"
+                        className="px-2 py-0.5 border border-[#2a3470] text-[#7fd6ff] text-xs rounded-full"
                       >
                         #{s(tag)}
                       </span>
@@ -77,7 +77,7 @@ export default async function BlogPage() {
                   {post.fields.tags.length > 3 && (
                     <span
                       key={`${post.fields.slug}-tag-more`}
-                      className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100 text-xs rounded-full"
+                      className="px-2 py-0.5 border border-[#2a3470] text-[#7fd6ff] text-xs rounded-full"
                     >
                       +{post.fields.tags.length - 3}
                     </span>

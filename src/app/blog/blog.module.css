@@ -1,0 +1,87 @@
+/* Blog pages: same colors and fonts as the landing page. */
+.blog {
+  --mono: var(--font-landing-mono), ui-monospace, monospace;
+  min-height: 100vh;
+  padding-bottom: 24px;
+  color-scheme: dark;
+  background-color: #080c24;
+  background-image: radial-gradient(760px 620px at 78% 0%, rgba(70, 110, 255, 0.22), transparent 70%),
+    radial-gradient(520px 420px at 4% 0%, rgba(170, 80, 255, 0.16), transparent 70%);
+  background-repeat: no-repeat;
+  color: #f5f7ff;
+  font-family: var(--font-landing), system-ui, sans-serif;
+}
+
+.blog h1,
+.blog h2,
+.blog h3 {
+  letter-spacing: -0.02em;
+}
+
+.blog :global(.prose) {
+  --tw-prose-invert-body: #d3d9f5;
+  --tw-prose-invert-headings: #f5f7ff;
+  --tw-prose-invert-lead: #d3d9f5;
+  --tw-prose-invert-links: #7fd6ff;
+  --tw-prose-invert-bold: #ffffff;
+  --tw-prose-invert-counters: #aab4e6;
+  --tw-prose-invert-bullets: #6f7bc0;
+  --tw-prose-invert-hr: #2a3470;
+  --tw-prose-invert-quotes: #d3d9f5;
+  --tw-prose-invert-quote-borders: #7fd6ff;
+  --tw-prose-invert-captions: #aab4e6;
+  --tw-prose-invert-code: #7fd6ff;
+  --tw-prose-invert-th-borders: #2a3470;
+  --tw-prose-invert-td-borders: #2a3470;
+}
+
+/* Long posts: larger text, comfortable line height, nothing wider than the screen. */
+.blog :global(.post-body) {
+  font-size: 16px;
+  line-height: 1.75;
+}
+.blog :global(.post-body) :global(p),
+.blog :global(.post-body) :global(li),
+.blog :global(.post-body) :global(a) {
+  overflow-wrap: anywhere;
+}
+.blog :global(.post-body) :global(table) {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+.blog :global(.post-body) :global(th),
+.blog :global(.post-body) :global(td) {
+  border-color: #2a3470;
+}
+
+/* Inline code. */
+.blog :global(.post-body) :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: #7fd6ff;
+  background: #121a44;
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Code blocks, styled like the terminal on the home page. */
+.blog :global(.post-body) pre,
+.blog :global(.post-body) pre code {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  background: #0b1030;
+}
+.blog :global(.post-body) pre {
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 0;
+  overflow-x: auto;
+}
+.blog :global(.post-body) pre code {
+  padding: 0;
+}

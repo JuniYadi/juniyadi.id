@@ -92,12 +92,12 @@ export default function Page({ params }: { params: { slug: string } }) {
 
     return (
       <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
           {/* Main content - blog post */}
-          <main className="prose dark:prose-invert max-w-none lg:col-span-3">
-            <article className="prose prose-sm dark:prose-invert prose-table:border-collapse prose-td:border prose-td:border-gray-300 prose-td:p-2 prose-th:border prose-th:border-gray-300 prose-th:p-2 max-w-none mx-auto w-full">
-              <h1 className="text-3xl">{itemContent.fields.title}</h1>
-              <div className="text-sm text-gray-500 mb-2">
+          <main className="prose dark:prose-invert max-w-none min-w-0">
+            <article className="post-body prose dark:prose-invert prose-table:border-collapse prose-td:border prose-td:p-2 prose-th:border prose-th:p-2 max-w-[760px] mx-auto w-full">
+              <h1 className="text-3xl sm:text-4xl">{itemContent.fields.title}</h1>
+              <div className="text-sm text-[#aab4e6] mb-2">
                 Posted by {itemContent.fields.author} at{" "}
                 {itemContent.fields.date &&
                   formatDateTime(itemContent.fields.date)}
@@ -113,7 +113,7 @@ export default function Page({ params }: { params: { slug: string } }) {
               {/* Mobile Table of Contents - Always visible on mobile */}
               {tocsData && tocsData.length > 0 && (
                 <div className="block lg:hidden col-span-1 mb-2">
-                  <div className="bg-gray-50 dark:bg-gray-800 p-2 rounded-lg shadow-sm">
+                  <div>
                     <h2 className="mb-3 text-lg font-medium">
                       Table of Contents
                     </h2>
@@ -124,7 +124,7 @@ export default function Page({ params }: { params: { slug: string } }) {
                 </div>
               )}
 
-              <div className="prose-sm">
+              <div>
                 <MDXRemote
                   source={content}
                   options={MarkdownOptions}
@@ -140,23 +140,23 @@ export default function Page({ params }: { params: { slug: string } }) {
                   }}
                 />
               </div>
-              <div className="text-sm text-gray-500 mb-2">
+              <div className="text-sm text-[#aab4e6] mb-2">
                 Categories:{" "}
                 <a
                   key={`category-${s(itemContent.fields.category)}`}
                   href={`/blog/categories/${s(itemContent.fields.category)}`}
-                  className="inline-block bg-blue-500 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-900 text-white text-xs px-2 py-1 rounded-full mr-2"
+                  className="inline-block border border-[#7fd6ff] text-xs px-2 py-1 rounded-full mr-2 no-underline"
                 >
                   {itemContent.fields.category}
                 </a>
               </div>
-              <div className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+              <div className="text-sm text-[#aab4e6] mb-2">
                 Tags:{" "}
                 {itemContent.fields.tags.map((tag: string) => (
                   <a
                     key={`tag-${s(tag)}`}
                     href={`/blog/tags/${s(tag)}`}
-                    className="inline-block bg-gray-500 dark:bg-gray-700 hover:bg-gray-700 dark:hover:bg-gray-900 text-white text-xs px-2 py-1 rounded-full mr-2"
+                    className="inline-block border border-[#2a3470] text-xs px-2 py-1 rounded-full mr-2 no-underline"
                   >
                     #{s(tag)}
                   </a>
@@ -168,19 +168,19 @@ export default function Page({ params }: { params: { slug: string } }) {
           {/* Table of Contents Sidebar - Desktop only version */}
           <aside className="hidden lg:block">
             <div className="sticky top-20">
-              <h2 className="mb-3 text-lg font-medium dark:text-gray-300">
+              <h2 className="mb-3 text-lg font-bold text-[#f5f7ff]">
                 Table of Contents
               </h2>
               {tocsData ? (
                 <TableOfContent items={{ tocs: tocsData }} />
               ) : (
-                <p className="text-sm text-gray-500">No table of contents</p>
+                <p className="text-sm text-[#aab4e6]">No table of contents</p>
               )}
             </div>
           </aside>
 
           {/* Comments section - below the content, spans all columns */}
-          <div className="mt-12 pt-8 border-t lg:col-span-4">
+          <div className="mt-12 pt-8 border-t border-[#2a3470] lg:col-span-2">
             <Comments />
           </div>
         </div>

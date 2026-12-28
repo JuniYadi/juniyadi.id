@@ -35,12 +35,12 @@ const Pre = (props: React.ComponentPropsWithoutRef<"pre">) => {
   };
 
   return (
-    <div className="rounded overflow-hidden border border-gray-700 mb-4">
+    <div className="rounded-xl overflow-hidden border border-[#2a3470] mb-4">
       {/* Title bar with language and copy button */}
-      <div className="bg-gray-800 px-4 py-2 flex justify-between items-center">
-        <span className="text-xs text-gray-300">{language || "code"}</span>
+      <div className="bg-[#0b1030] border-b border-[#2a3470] px-4 py-2 flex justify-between items-center">
+        <span className="text-xs text-[#aab4e6]">{language || "code"}</span>
         <button
-          className="bg-gray-700 hover:bg-gray-600 border-none cursor-pointer rounded p-1 transition-all flex items-center justify-center"
+          className="bg-[#1a2250] hover:bg-[#2a3470] border-none cursor-pointer rounded p-1 transition-all flex items-center justify-center"
           onClick={onCopy}
           aria-label="Copy code"
         >
