@@ -48,7 +48,7 @@ export default async function Page() {
                   <p className="text-xs text-[#aab4e6] mb-2">
                     {post.date && formatDateTime(post.date)}
                   </p>
-                  <p className="text-sm line-clamp-2 mb-3 flex-grow text-[#d3d9f5]">
+                  <p className="text-sm line-clamp-2 mb-3 text-[#d3d9f5]">
                     {post.description}
                   </p>
                   {post.tags && post.tags.length > 0 && (

@@ -59,7 +59,7 @@ export default async function BlogPage() {
               <p className="text-xs text-[#aab4e6] mb-2">
                 {post.fields.date && formatDateTime(post.fields.date)}
               </p>
-              <p className="text-sm line-clamp-2 mb-3 flex-grow text-[#d3d9f5]">
+              <p className="text-sm line-clamp-2 mb-3 text-[#d3d9f5]">
                 {post.fields.description}
               </p>
               {post.fields.tags && post.fields.tags.length > 0 && (

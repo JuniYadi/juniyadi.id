@@ -67,6 +67,12 @@
   overflow-wrap: anywhere;
 }
 
+/* No literal backticks around inline code. */
+.blog :global(.post-body) code::before,
+.blog :global(.post-body) code::after {
+  content: none;
+}
+
 /* Code blocks, styled like the terminal on the home page. */
 .blog :global(.post-body) pre,
 .blog :global(.post-body) pre code {
