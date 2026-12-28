@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import ToggleDark from "./ToggleDark";
 
 const Navbar = () => {
@@ -9,9 +10,38 @@ const Navbar = () => {
   const resumeLink = "/resume/Resume-JuniYadi.pdf";
   const contactLink = "mailto:me@juniyadi.id?subject=Role%20opportunity";
 
+  const isLanding = usePathname() === "/";
+
   const toggleMenu = () => {
     _setIsMenuOpen(!isMenuOpen);
   };
+
+  // The landing page is dark only and keeps just the links a recruiter needs.
+  if (isLanding) {
+    const item = "inline-flex min-h-[44px] items-center text-sm underline underline-offset-4 sm:text-[15px]";
+    return (
+      <nav className="sticky top-0 z-50 border-b border-[#7fd6ff]/15 bg-[#080c24] text-[#f5f7ff] print:hidden">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-2 px-[18px] py-1.5 lg:px-14">
+          <Link href="/" className="whitespace-nowrap text-[15px] font-bold sm:text-[17px]">
+            juniyadi.id
+          </Link>
+          <div className="flex items-center gap-4 sm:gap-7">
+            <Link href="/blog" className={item}>
+              Blog
+            </Link>
+            <a href={resumeLink} className={item}>
+              Resume
+            </a>
+            <a href={contactLink} className="inline-flex min-h-[44px] items-center">
+              <span className="whitespace-nowrap rounded-full border-[1.5px] border-[#7fd6ff] px-3 py-1.5 text-[13px] font-bold text-[#7fd6ff] sm:px-4 sm:text-sm">
+                Hire me
+              </span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <nav className="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50 transition-theme print:hidden">

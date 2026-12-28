@@ -4,118 +4,147 @@ export const contact = {
   email: "me@juniyadi.id",
   mailto: "mailto:me@juniyadi.id?subject=Role%20opportunity",
   resume: "/resume/Resume-JuniYadi.pdf",
-  linkedin: "https://www.linkedin.com/in/juniyadi/",
-  github: "https://github.com/JuniYadi",
+  linkedin: "https://www.linkedin.com/in/juniyadi",
 };
 
-export const availability = "Open to remote roles (UTC+7) and relocation to Singapore";
-
-export const metrics = [
-  { value: ">50%", label: "lower AWS spend", detail: "cut by more than half" },
-  { value: "<10 min", label: "MTTR", detail: "as incident lead on EKS" },
-  { value: "75%", label: "faster deploys", detail: "20 minutes to 5" },
-  { value: "20+", label: "microservices", detail: "on production EKS" },
+export const terminalRows = [
+  { key: "position", value: "Lead DevOps Engineer", strong: true },
+  { key: "skills", value: "AWS and Kubernetes", strong: true },
+  { key: "timezone", value: "UTC+7" },
+  { key: "available", value: "Remote, ID or SGP" },
+  { key: "notice", value: "1 month" },
 ];
 
-export const caseStudies = [
-  {
-    title: "Cutting AWS spend by more than half",
-    context: "EdTech platform, 2022 to 2024",
-    stack: ["AWS", "EKS", "Terraform", "Spot"],
-    startLabel: "Problem",
-    start: "AWS spend was high, with five on-demand EKS clusters running.",
-    action:
-      "Consolidated them into two (dev/staging and production), rightsized EKS and EC2, moved suitable workloads to Spot and added cost monitoring.",
-    result: "AWS spend cut by more than half within six months.",
-  },
-  {
-    title: "TrivyUI: vulnerability results people can act on",
-    context: "Own tool",
-    stack: ["TypeScript", "Bun", "Trivy", "Jenkins", "MCP"],
-    startLabel: "Goal",
-    start: "See the Trivy scan results from every Jenkins build in one place.",
-    action:
-      "Built a dashboard that collects Trivy JSON from Jenkins builds, with daily trends, per-repository and per-stage tracking, and a read-only MCP server.",
-    result:
-      "Deploys are blocked on HIGH and CRITICAL CVEs, and Claude Code can query vulnerabilities per image tag.",
-    link: { href: "https://github.com/JuniYadi/TrivyUI", label: "Source on GitHub" },
-  },
-  {
-    title: "BentoBox: a desktop app for coding agents",
-    context: "Own product",
-    stack: ["Tauri", "Rust", "React", "TypeScript"],
-    startLabel: "Goal",
-    start: "Run several coding agents from one desktop app.",
-    action:
-      "Built one app that runs Claude Code, Codex, OpenCode and others over the Agent Client Protocol.",
-    result:
-      "Git worktree sessions, GitHub and Jira integration and MCP server management in one window.",
-    link: { href: "https://github.com/JuniYadi/bentobox", label: "Source on GitHub" },
-  },
-];
+export const contactCommand = "cat ~/personal.txt | grep social";
 
-export const experience = [
+// Never put real cost figures here.
+export const results = [
   {
-    period: "Aug 2024 to now",
-    role: "Lead DevOps Engineer",
-    company: "PT Pintar Pemenang Asia (EdTech)",
-    summary:
-      "Own reliability of two EKS clusters. Led and mentored a team of 2 DevOps engineers. Zero application downtime during control-plane upgrades.",
+    title: "Cut the AWS bill by more than half",
+    detail: "In 6 months: 2 clusters instead of 5, and cheaper capacity.",
+    color: "#ffa04d",
   },
   {
-    period: "Aug 2022 to Aug 2024",
-    role: "DevOps Engineer",
-    company: "PT Pintar Pemenang Asia (EdTech)",
-    summary:
-      "Cost program, GitOps pipelines, private VPC networking and observability for 20+ services.",
+    title: "Recovery in under 10 minutes",
+    detail: "Mean time to recovery under 10 minutes, as incident lead.",
+    color: "#3fe8a8",
   },
   {
-    period: "Jul 2021 to Aug 2022",
-    role: "DevOps Engineer",
-    company: "PT Aku Cinta Memiles",
-    summary:
-      "Moved an overloaded production database to Amazon RDS with high availability and backups.",
+    title: "Upgrades with zero downtime",
+    detail: "Zero app downtime while upgrading the Kubernetes control plane.",
+    color: "#5a9bff",
   },
   {
-    period: "May 2019 to Jul 2021",
-    role: "Backend and Serverless Engineer",
-    company: "Pojokan Projects (remote)",
-    summary: "APIs in Node.js, TypeScript and Laravel, and serverless backends on AWS Lambda.",
+    title: "Automated releases",
+    detail: "Manual releases became automatic. A deploy went from 20 minutes to 5.",
+    color: "#4fe0ff",
+  },
+  {
+    title: "Scanning in every build",
+    detail: "Builds are scanned, and high and critical vulnerabilities are patched right away.",
+    color: "#ff6392",
+  },
+  {
+    title: "Mentored 2 engineers",
+    detail: "Through runbooks, documentation and knowledge sharing.",
+    color: "#bd8cff",
   },
 ];
 
-export const skills = [
-  { group: "Cloud", items: "AWS (EKS, ECS, EC2, Lambda, API Gateway, VPC, RDS), Cloudflare" },
-  { group: "Containers", items: "Kubernetes, Docker, Helm, Istio, Karpenter" },
-  { group: "Infrastructure as code", items: "Terraform, CloudFormation, Ansible, Pulumi" },
-  { group: "Delivery", items: "GitHub Actions, ArgoCD, GitOps, Jenkins" },
-  { group: "Observability", items: "Prometheus, Grafana, Elastic APM, EFK, CloudWatch" },
-  { group: "Security", items: "IAM, HashiCorp Vault, Trivy, Teleport" },
-  { group: "Programming", items: "Python, Bash, TypeScript, Node.js, PHP (Laravel)" },
+export const projectsIntro = "Side projects in container security, AI coding agents and Rust.";
+
+export const topProjects = [
+  {
+    name: "TrivyUI",
+    category: "Security",
+    color: "#ff6392",
+    stack: "TypeScript, Bun, MCP",
+    href: "https://github.com/JuniYadi/TrivyUI",
+    headline: "Container security results your team can act on.",
+    points: [
+      "Collects Trivy scan results from Jenkins builds in one dashboard.",
+      "A read-only MCP server lets Claude Code look up vulnerabilities for each image tag.",
+      "From there it can raise a Dockerfile fix pull request or a Jira ticket.",
+    ],
+  },
+  {
+    name: "BentoBox",
+    category: "AI",
+    color: "#5a9bff",
+    stack: "Tauri, Rust, React, TypeScript",
+    href: "https://github.com/JuniYadi/bentobox",
+    headline: "One desktop app for working with several coding agents.",
+    points: [
+      "Runs Claude Code, Codex, OpenCode and others over the Agent Client Protocol (ACP).",
+      "Keeps each session in its own git worktree.",
+      "Connects GitHub and Jira, and manages MCP servers.",
+    ],
+  },
+  {
+    name: "Claude Code plugins",
+    category: "AI",
+    color: "#3fe8a8",
+    stack: "Node.js",
+    href: "https://github.com/JuniYadi/claude-code",
+    headline: "Guard rails and design tools for AI-assisted coding.",
+    points: [
+      "A plugin marketplace for Claude Code.",
+      "decision-protocol holds code edits until the architecture decision is written down.",
+      "design-studio is a local HTML design canvas.",
+    ],
+  },
+];
+
+export const otherProjects: {
+  name: string;
+  category: string;
+  color: string;
+  description: string;
+  href?: string;
+}[] = [
+  {
+    name: "Internal AI assistant",
+    category: "AI",
+    color: "#5a9bff",
+    description:
+      "An assistant I am building that answers engineers’ questions from code and documentation.",
+  },
+  {
+    name: "CRM messaging module",
+    category: "Web app",
+    color: "#bd8cff",
+    description:
+      "Part of an internal CRM: WhatsApp, Facebook and Instagram messaging in one web app.",
+  },
+  {
+    name: "pulumi-easy",
+    category: "Infrastructure",
+    color: "#ffa04d",
+    description: "A prototype Python library that makes Pulumi definitions for AWS simpler.",
+    href: "https://pypi.org/project/pulumi-easy",
+  },
+  {
+    name: "Email bounce monitor",
+    category: "Serverless",
+    color: "#4fe0ff",
+    description: "Tracks bounces and complaints from AWS email sending in real time.",
+  },
 ];
 
 export const certifications = [
   {
-    name: "AWS Certified Cloud Practitioner",
-    status: "Apr 2024, valid to Apr 2027",
-    links: [
-      { label: "PDF", href: "/certification/aws-certified-cloud-practitioner.pdf" },
-      { label: "Credly", href: "https://www.credly.com/badges/7bb2e44c-ce2e-4c7e-b5c1-d3399b29c18d/public_url" },
-    ],
-  },
-  {
+    when: "Passed 2022",
     name: "AWS Certified SysOps Administrator, Associate",
-    status: "Nov 2022, expired Nov 2025",
-    links: [
-      { label: "PDF", href: "/certification/aws-certified-sysops-administrator-associate-certificate.pdf" },
-      { label: "Credly", href: "https://www.credly.com/badges/d062ab2b-e41e-45d9-8a88-86413ea19a14/public_url" },
-    ],
+    note: "Expired November 2025",
   },
   {
+    when: "Passed 2024",
+    name: "AWS Certified Cloud Practitioner",
+    note: "Valid to April 2027",
+  },
+  {
+    when: "Completed 2022",
     name: "AWS Academy Cloud Operations",
-    status: "Oct 2022",
-    links: [
-      { label: "Credly", href: "https://www.credly.com/badges/8d64b694-75e8-4165-8cb4-f38f0a825e78/public_url" },
-    ],
+    note: "AWS Academy Graduate",
   },
 ];

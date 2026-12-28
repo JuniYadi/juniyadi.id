@@ -1,7 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const Footer = () => {
+  // The landing page ends with the latest blog posts instead of the site footer.
+  const isLanding = usePathname() === "/";
   const currentYear = new Date().getFullYear();
+
+  if (isLanding) return null;
 
   return (
     <footer className="bg-gray-800 text-white py-10">
