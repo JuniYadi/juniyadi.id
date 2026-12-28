@@ -2,16 +2,47 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import ToggleDark from "./ToggleDark";
+import { landingSans } from "@/lib/fonts";
 
 const Navbar = () => {
   const [isMenuOpen, _setIsMenuOpen] = useState(false);
   const resumeLink = "/resume/Resume-JuniYadi.pdf";
-  const contactLink = "mailto:me@juniyadi.id";
+  const contactLink = "mailto:me@juniyadi.id?subject=Role%20opportunity";
+
+  const isLanding = usePathname() === "/";
 
   const toggleMenu = () => {
     _setIsMenuOpen(!isMenuOpen);
   };
+
+  // The landing page is dark only and keeps just the links a recruiter needs.
+  if (isLanding) {
+    const item = "inline-flex min-h-[44px] items-center text-sm underline underline-offset-4 sm:text-[15px]";
+    return (
+      <nav className={`${landingSans.className} sticky top-0 z-50 border-b border-[#7fd6ff]/15 bg-[#080c24] text-[#f5f7ff] print:hidden`}>
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-2 px-[18px] py-1.5 lg:px-14">
+          <Link href="/" className="whitespace-nowrap text-[15px] font-bold sm:text-[17px]">
+            juniyadi.id
+          </Link>
+          <div className="flex items-center gap-4 sm:gap-7">
+            <Link href="/blog" className={item}>
+              Blog
+            </Link>
+            <a href={resumeLink} className={item}>
+              Resume
+            </a>
+            <a href={contactLink} className="inline-flex min-h-[44px] items-center">
+              <span className="whitespace-nowrap rounded-full border-[1.5px] border-[#7fd6ff] px-3 py-1.5 text-[13px] font-bold text-[#7fd6ff] sm:px-4 sm:text-sm">
+                Hire me
+              </span>
+            </a>
+          </div>
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <nav className="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-50 transition-theme print:hidden">
@@ -62,13 +93,13 @@ const Navbar = () => {
             <ToggleDark />
             <Link
               href={resumeLink}
-              className="px-4 py-2 border border-blue-500 text-blue-500 dark:text-blue-400 dark:border-blue-400 rounded-md hover:bg-blue-500 hover:text-white dark:hover:bg-blue-600 transition-colors"
+              className="px-4 py-2 border border-stone-400 text-stone-800 dark:text-stone-100 dark:border-stone-500 rounded-md hover:bg-stone-900 hover:text-white dark:hover:bg-stone-100 dark:hover:text-stone-900 transition-colors"
             >
               Get Resume
             </Link>
             <Link
               href={contactLink}
-              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 transition-colors"
+              className="px-4 py-2 bg-stone-900 text-white rounded-md hover:bg-orange-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-orange-400 transition-colors"
             >
               Contact
             </Link>
@@ -142,13 +173,13 @@ const Navbar = () => {
           <div className="px-2 pt-2 pb-3 space-y-2">
             <Link
               href={resumeLink}
-              className="block px-4 py-2 text-center border border-blue-500 text-blue-500 dark:text-blue-400 dark:border-blue-400 rounded-md hover:bg-blue-500 hover:text-white dark:hover:bg-blue-600 transition-colors"
+              className="block px-4 py-2 text-center border border-stone-400 text-stone-800 dark:text-stone-100 dark:border-stone-500 rounded-md hover:bg-stone-900 hover:text-white dark:hover:bg-stone-100 dark:hover:text-stone-900 transition-colors"
             >
               Get Resume
             </Link>
             <Link
               href={contactLink}
-              className="block px-4 py-2 text-center bg-blue-500 text-white rounded-md hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 transition-colors"
+              className="block px-4 py-2 text-center bg-stone-900 text-white rounded-md hover:bg-orange-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-orange-400 transition-colors"
             >
               Contact
             </Link>

@@ -20,36 +20,47 @@ interface Project {
 
 const projects: Project[] = [
   {
-    id: "project-1",
-    title: "Portfolio Website",
+    id: "bentobox",
+    title: "BentoBox",
     description:
-      "My personal website built with Next.js, TypeScript, and Tailwind CSS",
-    imageUrl: "/images/projects/portfolio.png",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
-    demoUrl: "https://juniyadi.id",
-    githubUrl: "https://github.com/JuniYadi/juniyadi.id",
+      "Desktop app that runs coding agents (Claude Code, Codex, OpenCode and others) over the Agent Client Protocol, with git worktree sessions, GitHub and Jira integration and MCP server management.",
+    tags: ["Tauri", "Rust", "React", "TypeScript"],
+    githubUrl: "https://github.com/JuniYadi/bentobox",
   },
   {
-    id: "project-2",
+    id: "trivyui",
+    title: "TrivyUI",
+    description:
+      "Dashboard for Trivy scan results from Jenkins builds, with daily trends, per-repository tracking and a read-only MCP server.",
+    tags: ["TypeScript", "Bun", "Trivy", "MCP"],
+    githubUrl: "https://github.com/JuniYadi/TrivyUI",
+  },
+  {
+    id: "pulumi-easy",
     title: "Pulumi Easy",
     description:
-      "pulumi-easy is a Python package that simplifies AWS infrastructure-as-code using Pulumi. It provides higher-level abstractions that make it easier to create common AWS resources without having to write boilerplate code.",
-    imageUrl: "/images/projects/ecommerce.png",
+      "Python package with higher-level abstractions over Pulumi for creating common AWS resources with less boilerplate.",
     tags: ["Python", "Pulumi", "AWS"],
     demoUrl: "https://pypi.org/project/pulumi-easy",
     githubUrl: "https://github.com/JuniYadi/python-pulumi",
   },
   {
-    id: "project-3",
+    id: "portfolio",
+    title: "Portfolio Website",
+    description: "This website, built with Next.js, TypeScript and Tailwind CSS.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    demoUrl: "https://juniyadi.id",
+    githubUrl: "https://github.com/JuniYadi/juniyadi.id",
+  },
+  {
+    id: "weather-app",
     title: "Weather App",
     description:
-      "A simple weather application that displays current weather and forecasts for locations worldwide",
-    imageUrl: "/images/projects/weather.png",
+      "A small app that shows current weather and forecasts for locations worldwide.",
     tags: ["JavaScript", "Weather API", "CSS"],
     demoUrl: "https://weather.juniyadi.id",
     githubUrl: "https://github.com/JuniYadi/weather-app",
   },
-  // You can add more projects here
 ];
 
 export default function ProjectsPage() {

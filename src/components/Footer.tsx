@@ -1,7 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const Footer = () => {
+  // The landing page ends with the latest blog posts instead of the site footer.
+  const isLanding = usePathname() === "/";
   const currentYear = new Date().getFullYear();
+
+  if (isLanding) return null;
 
   return (
     <footer className="bg-gray-800 text-white py-10">
@@ -11,9 +18,8 @@ const Footer = () => {
           <div className="w-full md:w-6/12 mb-6 md:mb-0 md:pr-4">
             <h3 className="text-lg font-semibold mb-4">JuniYadi</h3>
             <p className="text-gray-400 mb-4">
-              DevOps Engineer passionate about cloud infrastructure, CI/CD
-              automation, and optimizing deployment processes to deliver
-              reliable software solutions.
+              Lead DevOps Engineer working on AWS, Kubernetes and delivery
+              pipelines. Open to remote roles (UTC+7).
             </p>
             <div className="flex space-x-4">
               <a
@@ -82,12 +88,12 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/contact"
+                <a
+                  href="mailto:me@juniyadi.id?subject=Role%20opportunity"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Contact
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -122,10 +128,10 @@ const Footer = () => {
               </li>
               <li>
                 <Link
-                  href="/sitemaps"
+                  href="/sitemap.xml"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
-                  Sitemaps
+                  Sitemap
                 </Link>
               </li>
             </ul>
