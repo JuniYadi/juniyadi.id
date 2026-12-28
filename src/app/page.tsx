@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Sora } from "next/font/google";
 import Link from "next/link";
 import dayjs from "dayjs";
 import { OperatorEnum } from "fusionable/FusionCollection";
 import ClusterMap from "@/components/landing/ClusterMap";
 import Terminal from "@/components/landing/Terminal";
+import { landingMono, landingSans } from "@/lib/fonts";
 import { getAllPosts } from "@/lib/posts";
 import {
   certifications,
@@ -14,9 +14,6 @@ import {
   topProjects,
 } from "@/lib/profile";
 import styles from "./landing.module.css";
-
-const sans = Sora({ subsets: ["latin"], weight: ["400", "700", "800"], variable: "--font-landing" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-landing-mono" });
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -33,7 +30,7 @@ export default function Home() {
   }).slice(0, 3);
 
   return (
-    <div className={`${styles.landing} ${sans.variable} ${mono.variable}`}>
+    <div className={`${styles.landing} ${landingSans.variable} ${landingMono.variable}`}>
       <div className={styles.wrap}>
         <header className={styles.hero}>
           <Terminal />

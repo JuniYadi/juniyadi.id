@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ToggleDark from "./ToggleDark";
+import { landingSans } from "@/lib/fonts";
 
 const Navbar = () => {
   const [isMenuOpen, _setIsMenuOpen] = useState(false);
@@ -20,7 +21,7 @@ const Navbar = () => {
   if (isLanding) {
     const item = "inline-flex min-h-[44px] items-center text-sm underline underline-offset-4 sm:text-[15px]";
     return (
-      <nav className="sticky top-0 z-50 border-b border-[#7fd6ff]/15 bg-[#080c24] text-[#f5f7ff] print:hidden">
+      <nav className={`${landingSans.className} sticky top-0 z-50 border-b border-[#7fd6ff]/15 bg-[#080c24] text-[#f5f7ff] print:hidden`}>
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-2 px-[18px] py-1.5 lg:px-14">
           <Link href="/" className="whitespace-nowrap text-[15px] font-bold sm:text-[17px]">
             juniyadi.id
