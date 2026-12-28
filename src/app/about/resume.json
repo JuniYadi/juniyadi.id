@@ -13,7 +13,7 @@
   },
   "summary": [
     "Lead DevOps Engineer with 7+ years in cloud and backend engineering, including 5+ years running AWS production platforms. Focused on automation that improves availability: fully automated deployments with Jenkins and ArgoCD, zero-downtime EKS upgrades with Karpenter, and MTTR under 10 minutes for an Amazon EKS platform of 20+ microservices.",
-    "Cut AWS spend by 86% (about USD 360K saved per year). Hands-on with Terraform, Kubernetes, Istio, Lambda, API Gateway, VPC networking, observability and container security, with a software engineering background in Node.js, TypeScript, Next.js and Laravel."
+    "Cut AWS spend by more than half. Hands-on with Terraform, Kubernetes, Istio, Lambda, API Gateway, VPC networking, observability and container security, with a software engineering background in Node.js, TypeScript, Next.js and Laravel."
   ],
   "skills": [
     {
@@ -91,7 +91,7 @@
       "company": "PT. Pintar Pemenang Asia",
       "period": "August 2022 - August 2024",
       "responsibilities": [
-        "Cut AWS spend by 86% in 6 months, from USD 35K to USD 5K per month, by consolidating 5 on-demand EKS clusters into 2, rightsizing, using Spot and adding cost monitoring",
+        "Cut AWS spend by more than half in 6 months by consolidating 5 on-demand EKS clusters into 2, rightsizing, using Spot and adding cost monitoring",
         "Halved video recording storage cost by moving recordings to S3 One Zone-IA on a highly available Jitsi platform",
         "Replaced manual deployments with GitOps pipelines on ArgoCD, Helm, Jenkins and GitHub Actions",
         "Built observability for 20+ services with Prometheus, Grafana, Elastic APM, EFK, CloudWatch and uptime monitoring",

@@ -11,7 +11,7 @@ export const contact = {
 export const availability = "Open to remote roles (UTC+7) and relocation to Singapore";
 
 export const metrics = [
-  { value: "86%", label: "lower AWS spend", detail: "USD 35K to 5K a month" },
+  { value: ">50%", label: "lower AWS spend", detail: "cut by more than half" },
   { value: "<10 min", label: "MTTR", detail: "as incident lead on EKS" },
   { value: "75%", label: "faster deploys", detail: "20 minutes to 5" },
   { value: "20+", label: "microservices", detail: "on production EKS" },
@@ -19,14 +19,14 @@ export const metrics = [
 
 export const caseStudies = [
   {
-    title: "Cutting an AWS bill by 86%",
+    title: "Cutting AWS spend by more than half",
     context: "EdTech platform, 2022 to 2024",
     stack: ["AWS", "EKS", "Terraform", "Spot"],
     startLabel: "Problem",
-    start: "Five on-demand EKS clusters were running, and AWS cost USD 35K a month.",
+    start: "AWS spend was high, with five on-demand EKS clusters running.",
     action:
       "Consolidated them into two (dev/staging and production), rightsized EKS and EC2, moved suitable workloads to Spot and added cost monitoring.",
-    result: "USD 5K a month within six months, about USD 360K saved per year.",
+    result: "AWS spend cut by more than half within six months.",
   },
   {
     title: "TrivyUI: vulnerability results people can act on",
