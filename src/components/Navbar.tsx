@@ -13,13 +13,16 @@ const Navbar = () => {
 
   const pathname = usePathname();
   const isDarkPage =
-    pathname === "/" || pathname === "/blog" || pathname.startsWith("/blog/");
+    pathname === "/" ||
+    pathname === "/about" ||
+    pathname === "/blog" ||
+    pathname.startsWith("/blog/");
 
   const toggleMenu = () => {
     _setIsMenuOpen(!isMenuOpen);
   };
 
-  // The home and blog pages are dark only and keep just the links a recruiter needs.
+  // The home, about and blog pages are dark only and keep just the links a recruiter needs.
   if (isDarkPage) {
     const item = "inline-flex min-h-[44px] items-center text-sm underline underline-offset-4 sm:text-[15px]";
     return (
@@ -32,9 +35,9 @@ const Navbar = () => {
             <Link href="/blog" className={item}>
               Blog
             </Link>
-            <a href={resumeLink} className={item}>
-              Resume
-            </a>
+            <Link href="/about" className={item}>
+              About
+            </Link>
             <a href={contactLink} className="inline-flex min-h-[44px] items-center">
               <span className="whitespace-nowrap rounded-full border-[1.5px] border-[#7fd6ff] px-3 py-1.5 text-[13px] font-bold text-[#7fd6ff] sm:px-4 sm:text-sm">
                 Hire me
