@@ -11,14 +11,16 @@ const Navbar = () => {
   const resumeLink = "/resume/Resume-JuniYadi.pdf";
   const contactLink = "mailto:me@juniyadi.id?subject=Role%20opportunity";
 
-  const isLanding = usePathname() === "/";
+  const pathname = usePathname();
+  const isDarkPage =
+    pathname === "/" || pathname === "/blog" || pathname.startsWith("/blog/");
 
   const toggleMenu = () => {
     _setIsMenuOpen(!isMenuOpen);
   };
 
-  // The landing page is dark only and keeps just the links a recruiter needs.
-  if (isLanding) {
+  // The home and blog pages are dark only and keep just the links a recruiter needs.
+  if (isDarkPage) {
     const item = "inline-flex min-h-[44px] items-center text-sm underline underline-offset-4 sm:text-[15px]";
     return (
       <nav className={`${landingSans.className} sticky top-0 z-50 border-b border-[#7fd6ff]/15 bg-[#080c24] text-[#f5f7ff] print:hidden`}>

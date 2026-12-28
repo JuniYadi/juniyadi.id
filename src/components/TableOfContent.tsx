@@ -98,7 +98,7 @@ export function TableOfContent({ items }: TableOfContentProps) {
   if (items.tocs.length === 0) return null;
 
   return (
-    <div className="prose prose-base dark:prose-invert mb-2 rounded-lg border border-gray-200 p-4 dark:border-gray-700 sticky top-2 max-h-[calc(100vh-160px)] overflow-y-auto z-10 bg-white dark:bg-gray-900 self-start [&_a]:no-underline">
+    <div className="mb-2 rounded-xl border border-[#2a3470] bg-[#0b1030] p-4 sticky top-2 max-h-[calc(100vh-160px)] overflow-y-auto z-10 self-start [&_a]:no-underline [&_ul]:list-none [&_ul]:pl-0">
       <nav className="toc-nav">
         <ul className="space-y-1 text-sm">
           {items.tocs.map((item, index) => {
@@ -120,10 +120,10 @@ export function TableOfContent({ items }: TableOfContentProps) {
                   href={`#${headingId}`}
                   onClick={(e) => scrollToSection(e, headingId)}
                   className={cn(
-                    "block rounded py-1 transition-colors hover:text-blue-500 dark:hover:text-blue-400  border-b-0",
+                    "block rounded py-1 transition-colors hover:text-[#7fd6ff] border-b-0",
                     activeId === headingId
-                      ? "font-medium text-blue-600 dark:text-blue-400"
-                      : "text-gray-700 dark:text-gray-300"
+                      ? "font-bold text-[#7fd6ff]"
+                      : "text-[#aab4e6]"
                   )}
                   style={{ textDecoration: "none !important" }}
                 >

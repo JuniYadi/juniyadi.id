@@ -5,13 +5,17 @@ import { usePathname } from "next/navigation";
 
 const Footer = () => {
   // The landing page ends with the latest blog posts instead of the site footer.
-  const isLanding = usePathname() === "/";
+  const pathname = usePathname();
+  const isLanding = pathname === "/";
+  const isBlog = pathname === "/blog" || pathname.startsWith("/blog/");
   const currentYear = new Date().getFullYear();
 
   if (isLanding) return null;
 
   return (
-    <footer className="bg-gray-800 text-white py-10">
+    <footer
+      className={`text-white py-10 ${isBlog ? "bg-[#080c24] border-t border-[#2a3470]" : "bg-gray-800"}`}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap">
           {/* About - 8/12 width */}
