@@ -8,7 +8,10 @@ const Footer = () => {
   const pathname = usePathname();
   const isLanding = pathname === "/";
   const isDarkPage =
-    pathname === "/about" || pathname === "/blog" || pathname.startsWith("/blog/");
+    pathname === "/about" ||
+    pathname === "/projects" ||
+    pathname === "/blog" ||
+    pathname.startsWith("/blog/");
   const currentYear = new Date().getFullYear();
 
   if (isLanding) return null;

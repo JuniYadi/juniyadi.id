@@ -7,60 +7,67 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/juniyadi",
 };
 
+export const tagline =
+  "I keep apps online, make releases faster and safer, and lower cloud bills.";
+
 export const terminalRows = [
   { key: "position", value: "Lead DevOps Engineer", strong: true },
-  { key: "skills", value: "AWS and Kubernetes", strong: true },
-  { key: "timezone", value: "UTC+7" },
-  { key: "available", value: "Remote, ID or SGP" },
+  { key: "tools", value: "AWS and Kubernetes", strong: true },
+  { key: "based in", value: "Indonesia (UTC+7)" },
+  { key: "open to", value: "Remote or Singapore" },
   { key: "notice", value: "1 month" },
 ];
 
-export const contactCommand = "cat ~/personal.txt | grep social";
+export const contactCommand = "contact";
 
-// Never put real cost figures here.
+// Plain words first, technical keywords in `tech`. Never put real cost figures here.
 export const results = [
   {
-    title: "Cut the AWS bill by more than half",
-    detail: "In 6 months: 2 clusters instead of 5, and cheaper capacity.",
+    title: "Cut cloud costs by more than half",
+    detail: "Done in 6 months by running fewer, cheaper servers.",
+    tech: "AWS · EKS · Spot",
     color: "#ffa04d",
   },
   {
-    title: "Recovery in under 10 minutes",
-    detail: "Mean time to recovery under 10 minutes, as incident lead.",
+    title: "Problems fixed fast",
+    detail: "When something breaks, service is back in under 10 minutes on average.",
+    tech: "MTTR · incident lead",
     color: "#3fe8a8",
   },
   {
-    title: "Upgrades with zero downtime",
-    detail: "Zero app downtime while upgrading the Kubernetes control plane.",
+    title: "Upgrades nobody notices",
+    detail: "Core systems were upgraded with no app downtime.",
+    tech: "Kubernetes control plane · Karpenter",
     color: "#5a9bff",
   },
   {
-    title: "Automated releases",
-    detail: "Manual releases became automatic. A deploy went from 20 minutes to 5.",
+    title: "Releases 4x faster",
+    detail: "Updates now go out automatically, in 5 minutes instead of 20.",
+    tech: "Jenkins · ArgoCD",
     color: "#4fe0ff",
   },
   {
-    title: "Scanning in every build",
-    detail: "Builds are scanned, and high and critical vulnerabilities are patched right away.",
+    title: "Security checked every time",
+    detail: "Each new version is scanned, and serious problems are fixed right away.",
+    tech: "Trivy · CVE patching",
     color: "#ff6392",
   },
   {
-    title: "Mentored 2 engineers",
-    detail: "Through runbooks, documentation and knowledge sharing.",
+    title: "Helped 2 engineers grow",
+    detail: "Through written guides and regular knowledge sharing.",
+    tech: "Runbooks · documentation",
     color: "#bd8cff",
   },
 ];
-
-export const projectsIntro = "Side projects in container security, AI coding agents and Rust.";
 
 export const topProjects = [
   {
     name: "TrivyUI",
     category: "Security",
     color: "#ff6392",
-    stack: "TypeScript, Bun, MCP",
+    stack: "TypeScript · Bun · MCP",
     href: "https://github.com/JuniYadi/TrivyUI",
-    headline: "Container security results your team can act on.",
+    headline: "Shows security problems in one place, so a team knows what to fix.",
     points: [
       "Collects Trivy scan results from Jenkins builds in one dashboard.",
       "A read-only MCP server lets Claude Code look up vulnerabilities for each image tag.",
@@ -71,9 +78,9 @@ export const topProjects = [
     name: "BentoBox",
     category: "AI",
     color: "#5a9bff",
-    stack: "Tauri, Rust, React, TypeScript",
+    stack: "Tauri · Rust · React · TypeScript",
     href: "https://github.com/JuniYadi/bentobox",
-    headline: "One desktop app for working with several coding agents.",
+    headline: "One desktop app to work with several AI coding assistants.",
     points: [
       "Runs Claude Code, Codex, OpenCode and others over the Agent Client Protocol (ACP).",
       "Keeps each session in its own git worktree.",
@@ -86,7 +93,7 @@ export const topProjects = [
     color: "#3fe8a8",
     stack: "Node.js",
     href: "https://github.com/JuniYadi/claude-code",
-    headline: "Guard rails and design tools for AI-assisted coding.",
+    headline: "Add-ons that keep AI-written code under control.",
     points: [
       "A plugin marketplace for Claude Code.",
       "decision-protocol holds code edits until the architecture decision is written down.",
@@ -101,6 +108,7 @@ export const otherProjects: {
   color: string;
   description: string;
   href?: string;
+  repo?: string;
 }[] = [
   {
     name: "Internal AI assistant",
@@ -122,12 +130,28 @@ export const otherProjects: {
     color: "#ffa04d",
     description: "A prototype Python library that makes Pulumi definitions for AWS simpler.",
     href: "https://pypi.org/project/pulumi-easy",
+    repo: "https://github.com/JuniYadi/python-pulumi",
   },
   {
     name: "Email bounce monitor",
     category: "Serverless",
     color: "#4fe0ff",
     description: "Tracks bounces and complaints from AWS email sending in real time.",
+  },
+  {
+    name: "Portfolio website",
+    category: "Web app",
+    color: "#bd8cff",
+    description: "This website, built with Next.js, TypeScript and Tailwind CSS.",
+    repo: "https://github.com/JuniYadi/juniyadi.id",
+  },
+  {
+    name: "Weather app",
+    category: "Web app",
+    color: "#4fe0ff",
+    description: "A small app that shows current weather and forecasts for locations worldwide.",
+    href: "https://weather.juniyadi.id",
+    repo: "https://github.com/JuniYadi/weather-app",
   },
 ];
 

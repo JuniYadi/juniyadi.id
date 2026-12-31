@@ -1,5 +1,5 @@
 import styles from "@/app/landing.module.css";
-import { contact, contactCommand, terminalRows } from "@/lib/profile";
+import { contact, contactCommand, tagline, terminalRows } from "@/lib/profile";
 
 const typed = (delay: number, duration = 0.3) => ({
   animationDelay: `${delay}s`,
@@ -47,6 +47,7 @@ export default function Terminal() {
         <h1 className={`${styles.typed} ${styles.name}`} style={typed(0.45, 0.4)}>
           Juni Yadi
         </h1>
+        <p className={styles.tagline}>{tagline}</p>
         <dl className={styles.facts}>
           {terminalRows.map((row, i) => (
             <div key={row.key} className={`${styles.typed} ${styles.row}`} style={typed(0.85 + i * 0.25)}>
