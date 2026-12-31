@@ -16,13 +16,14 @@ const Navbar = () => {
     pathname === "/" ||
     pathname === "/about" ||
     pathname === "/blog" ||
+    pathname === "/projects" ||
     pathname.startsWith("/blog/");
 
   const toggleMenu = () => {
     _setIsMenuOpen(!isMenuOpen);
   };
 
-  // The home, about and blog pages are dark only and keep just the links a recruiter needs.
+  // The home, about, blog and projects pages are dark only and keep just the links a recruiter needs.
   if (isDarkPage) {
     const item = "inline-flex min-h-[44px] items-center text-sm underline underline-offset-4 sm:text-[15px]";
     return (
